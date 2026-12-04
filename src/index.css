@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #070708;
+  color: #e9e6df;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #070708;
+}
+
+/* Presentation layers for the opening screen. They do not transform either
+   portrait, keeping the registered eye and mouth alignment intact. */
+.mask-hero__face {
+  filter: contrast(1.07) saturate(0.82) sepia(0.035);
+}
+
+.mask-hero__grade {
+  background:
+    linear-gradient(180deg, rgba(3, 4, 5, 0.7) 0%, rgba(5, 5, 6, 0.04) 36%, rgba(5, 5, 6, 0.18) 62%, rgba(3, 3, 4, 0.88) 100%),
+    linear-gradient(90deg, rgba(104, 13, 13, 0.18), transparent 43%, rgba(0, 0, 0, 0.28));
+  mix-blend-mode: multiply;
+}
+
+.mask-hero__ambient {
+  background:
+    radial-gradient(ellipse 42% 36% at 17% 58%, rgba(119, 15, 13, 0.15), transparent 72%),
+    radial-gradient(ellipse 30% 42% at 82% 26%, rgba(166, 58, 29, 0.07), transparent 78%);
+  mix-blend-mode: screen;
+}
+
+.mask-hero__vignette {
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 42%, transparent 26%, rgba(2, 2, 3, 0.16) 62%, rgba(1, 1, 2, 0.82) 100%),
+    radial-gradient(ellipse 32% 26% at 50% 32%, rgba(147, 31, 22, 0.16), transparent 72%);
+}
+
+.mask-hero__grain {
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.82'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.mask-hero__title {
+  font-family: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+}
+
+::selection {
+  background: #8a1217;
+  color: #e9e6df;
+}
+
+:focus-visible {
+  outline: 2px solid #8a1217;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

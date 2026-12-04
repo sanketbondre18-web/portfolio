@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/maskhero.tsx","./src/components/navbar.tsx","./src/components/portfolio.tsx","./src/components/projectmodal.tsx","./src/components/section.tsx","./src/config/hero.ts","./src/data/portfolio.ts","./src/hooks/usemaskreveal.ts","./vite.config.ts"],"version":"5.9.3"}
