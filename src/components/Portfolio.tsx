@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, ExternalLink, Github, Linkedin, Mail, Send } from 'lucide-react';
 import Section from './Section';
 import ProjectModal from './ProjectModal';
+import BatLogo from './BatLogo';
 import { profile, projects, skills, type Project } from '../data/portfolio';
 
 const linkClass =
@@ -27,9 +28,28 @@ export default function Portfolio() {
   };
 
   return (
-    <main className="relative bg-ink">
+    <main className="relative overflow-hidden bg-ink">
       {/* A thin dark-to-ink fade marks the move from the reveal into the portfolio */}
       <div className="h-32 bg-gradient-to-b from-transparent to-ink" aria-hidden="true" />
+
+      {/* Subtle Gotham divider */}
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-6 opacity-75" aria-hidden="true">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent via-steel to-steel/40" />
+        <BatLogo className="h-3.5 w-auto text-blood/80" />
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent via-steel to-steel/40" />
+      </div>
+
+      {/* Scattered background bat watermarks for subtle Gotham atmosphere */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <BatLogo className="absolute -right-12 top-[24rem] h-28 w-auto -rotate-12 text-blood/[0.045]" />
+        <BatLogo className="absolute left-[6%] top-[36rem] h-14 w-auto rotate-12 text-bone/[0.03]" />
+        <BatLogo className="absolute -left-10 top-[62rem] h-20 w-auto rotate-6 text-bone/[0.03]" />
+        <BatLogo className="absolute right-[10%] top-[78rem] h-14 w-auto -rotate-6 text-blood/[0.04]" />
+        <BatLogo className="absolute right-[8%] top-[98rem] h-16 w-auto rotate-12 text-blood/[0.05]" />
+        <BatLogo className="absolute left-[4%] top-[116rem] h-12 w-auto -rotate-12 text-blood/[0.04]" />
+        <BatLogo className="absolute left-[12%] top-[132rem] h-24 w-auto -rotate-6 text-bone/[0.025]" />
+        <BatLogo className="absolute right-[5%] top-[154rem] h-20 w-auto rotate-6 text-bone/[0.03]" />
+      </div>
 
       {/* 01 — ABOUT: The Man Behind The Mask */}
       <Section id="about" eyebrow="01 — Identity" title="The Man Behind The Mask">
@@ -60,11 +80,14 @@ export default function Portfolio() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent"
                 aria-hidden="true"
               />
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <p className="font-sans text-[0.65rem] uppercase tracking-[0.3em] text-blood">
-                  PCCOE · Pune
-                </p>
-                <p className="mt-1 font-serif text-lg text-bone">{profile.name}</p>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
+                <div>
+                  <p className="font-sans text-[0.65rem] uppercase tracking-[0.3em] text-blood">
+                    PCCOE · Pune
+                  </p>
+                  <p className="mt-1 font-serif text-lg text-bone">{profile.name}</p>
+                </div>
+                <BatLogo className="h-3.5 w-auto text-blood/70" />
               </div>
             </div>
           </div>
@@ -77,8 +100,9 @@ export default function Portfolio() {
           {projects.map((p) => (
             <article
               key={p.id}
-              className="group rounded-2xl border border-steel bg-charcoal p-6 transition-colors duration-500 hover:border-blood/60 md:p-10"
+              className="group relative overflow-hidden rounded-2xl border border-steel bg-charcoal p-6 transition-colors duration-500 hover:border-blood/60 md:p-10"
             >
+              <BatLogo className="pointer-events-none absolute -right-4 -bottom-3 h-16 w-auto -rotate-12 text-bone/[0.035] transition-colors duration-500 group-hover:text-blood/[0.08]" />
               <div className="flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-4">
@@ -147,8 +171,9 @@ export default function Portfolio() {
           {skills.map((category) => (
             <div
               key={category.group}
-              className="rounded-2xl border border-steel bg-charcoal/70 p-6 transition-colors hover:border-blood/50"
+              className="group relative overflow-hidden rounded-2xl border border-steel bg-charcoal/70 p-6 transition-colors hover:border-blood/50"
             >
+              <BatLogo className="pointer-events-none absolute -right-3 -bottom-2 h-12 w-auto -rotate-12 text-bone/[0.03] transition-colors duration-500 group-hover:text-blood/[0.08]" />
               <p className="font-sans text-[0.65rem] uppercase tracking-[0.28em] text-blood">
                 {category.subtitle}
               </p>
@@ -198,8 +223,9 @@ export default function Portfolio() {
 
           <form
             onSubmit={handleContactSubmit}
-            className="space-y-4 rounded-2xl border border-steel bg-charcoal/80 p-6 md:p-8"
+            className="relative space-y-4 overflow-hidden rounded-2xl border border-steel bg-charcoal/80 p-6 md:p-8"
           >
+            <BatLogo className="pointer-events-none absolute -right-4 -top-2 h-14 w-auto rotate-12 text-blood/[0.05]" />
             <div>
               <label
                 htmlFor="contact-name"
@@ -271,6 +297,7 @@ export default function Portfolio() {
       </Section>
 
       <footer className="border-t border-steel px-6 py-10 text-center text-xs uppercase tracking-[0.3em] text-bone/40">
+        <BatLogo className="mx-auto mb-3 h-3.5 w-auto text-blood/70" />
         Behind The Mask · {profile.name}
       </footer>
 

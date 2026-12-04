@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import BatLogo from './BatLogo';
 
 type Props = {
   id: string;
@@ -21,7 +22,10 @@ export default function Section({ id, eyebrow, title, children }: Props) {
       transition={{ duration: 0.9, ease: 'easeOut' }}
       className="mx-auto max-w-6xl px-6 py-24 md:py-32"
     >
-      <p className="font-sans text-xs uppercase tracking-[0.3em] text-blood">{eyebrow}</p>
+      <p className="flex items-center gap-2.5 font-sans text-xs uppercase tracking-[0.3em] text-blood">
+        <BatLogo className="h-2.5 w-auto text-blood/85" />
+        <span>{eyebrow}</span>
+      </p>
       <h2 id={`${id}-title`} className="mt-3 font-display text-5xl tracking-wide text-bone md:text-7xl">
         {title}
       </h2>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Github, X } from 'lucide-react';
+import BatLogo from './BatLogo';
 import type { Project } from '../data/portfolio';
 
 type Props = {
@@ -60,8 +61,10 @@ export default function ProjectModal({ project, onClose }: Props) {
               </div>
             ) : null}
 
-            <div className="p-6 md:p-10">
-              <p className="font-sans text-xs uppercase tracking-[0.3em] text-blood">
+            <div className="relative overflow-hidden p-6 md:p-10">
+              <BatLogo className="pointer-events-none absolute -right-6 -bottom-4 h-24 w-auto -rotate-12 text-blood/[0.05]" />
+              <p className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.3em] text-blood">
+                <BatLogo className="h-3 w-auto text-blood/80" />
                 {project.number} — {project.category}
               </p>
               <h3
